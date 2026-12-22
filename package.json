@@ -1,0 +1,15 @@
+{
+  "name": "openui-design-kit",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A dependency-free starter collection of web UI primitives",
+  "scripts": {
+    "tokens": "node tests/generate-tokens.cjs",
+    "test": "node tests/generate-tokens.cjs --check && node --check js/openui.js && node --test tests/*.unit.cjs",
+    "test:browser": "node tests/browser.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.51.1"
+  }
+}

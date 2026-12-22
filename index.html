@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OpenUI is a small, open-source collection of accessible interface primitives for the web.">
+<title>OpenUI — Design Kit</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/openui.css">
+<link rel="stylesheet" href="css/demo.css">
+<script src="js/openui.js" defer></script>
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to content</a>
+<header><div class="shell topbar">
+<div class="brand"><span class="mark" aria-hidden="true">O</span> OpenUI</div>
+<nav class="nav" aria-label="Main navigation"><a href="#foundations">Foundations</a><a href="#components">Components</a><a href="#usage">Usage</a><button type="button" class="ui-button ui-button--secondary" id="theme-toggle" aria-pressed="false">Dark theme</button></nav>
+</div></header>
+<main id="main" class="shell" tabindex="-1">
+<section class="hero"><span class="ui-badge">MIT licensed · v0.1.0</span><h1>Simple building blocks for better interfaces.</h1><p class="ui-muted">A small, dependency-free design kit for designers and developers. Explore the foundations and try each component in light or dark mode.</p><a class="ui-button" href="#components">Explore components</a></section>
+<section id="foundations" class="section" aria-labelledby="foundations-title">
+<h2 id="foundations-title">Foundations</h2>
+<div class="ui-card ui-stack">
+<h3>Color tokens</h3>
+<div class="swatches">
+<div class="swatch"><div class="swatch-color" style="--swatch:var(--color-accent)"></div><div>Accent<code>--color-accent</code></div></div>
+<div class="swatch"><div class="swatch-color" style="--swatch:var(--color-canvas)"></div><div>Canvas<code>--color-canvas</code></div></div>
+<div class="swatch"><div class="swatch-color" style="--swatch:var(--color-surface)"></div><div>Surface<code>--color-surface</code></div></div>
+<div class="swatch"><div class="swatch-color" style="--swatch:var(--color-text)"></div><div>Text<code>--color-text</code></div></div>
+<div class="swatch"><div class="swatch-color" style="--swatch:var(--color-success)"></div><div>Success<code>--color-success</code></div></div>
+<div class="swatch"><div class="swatch-color" style="--swatch:var(--color-danger)"></div><div>Danger<code>--color-danger</code></div></div>
+</div>
+<div><h3>Typography &amp; spacing</h3><p style="font-size:2rem; font-weight:750; margin:0; letter-spacing:-.04em">Aa · System font</p><p class="ui-muted">Body 16px · Small 14px · Spacing scale 4, 8, 12, 16, 24, 32, 48px</p></div>
+</div></section>
+<section id="components" class="section" aria-labelledby="components-title"><h2 id="components-title">Components</h2>
+<div class="component-grid">
+<article class="ui-card"><h3>Buttons</h3><div class="ui-actions"><button type="button" class="ui-button" data-demo-action="Primary">Primary</button><button type="button" class="ui-button ui-button--secondary" data-demo-action="Secondary">Secondary</button><button type="button" class="ui-button ui-button--ghost" data-demo-action="Ghost">Ghost</button><button type="button" class="ui-button" disabled>Disabled</button></div><p class="ui-hint" id="button-status" role="status">Try a button.</p></article>
+<article class="ui-card"><h3>Badges &amp; alerts</h3><div class="ui-stack"><div class="ui-actions"><span class="ui-badge">New</span><span class="ui-badge ui-badge--success">Active</span></div><div class="ui-alert ui-alert--success"><strong>Success:</strong> Your changes were saved. (Example)</div><div class="ui-alert ui-alert--danger"><strong>Error:</strong> Something needs attention. (Example)</div></div></article>
+<article class="ui-card"><h3>Form fields</h3><form id="example-form" class="ui-stack" novalidate><div class="ui-field"><label for="email">Email (required)</label><input class="ui-input" id="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error" placeholder="name@example.com"><span class="ui-hint" id="email-hint">Demo only; no information is transmitted.</span><span class="ui-error" id="email-error" hidden></span></div><div class="ui-field"><label for="role">Role</label><select class="ui-input" id="role"><option>Designer</option><option>Developer</option><option>Other</option></select></div><label class="ui-check"><input type="checkbox" id="updates"> Receive updates (demo)</label><button type="submit" class="ui-button">Validate form</button><div id="form-status" role="status" class="ui-hint"></div></form></article>
+<article class="ui-card"><h3>Disclosure &amp; dialog</h3><div class="ui-stack"><details class="ui-details"><summary>What is OpenUI?</summary><div>Reusable HTML and CSS interface patterns with small JavaScript enhancements.</div></details><details class="ui-details"><summary>Can I customize it?</summary><div>Yes. Edit the JSON design tokens, regenerate CSS variables, and extend the component classes.</div></details><button type="button" id="open-dialog" class="ui-button ui-button--secondary">Open dialog</button><div id="dialog-status" class="ui-hint" role="status"></div></div></article>
+<article class="ui-card full"><h3>Card</h3><div class="ui-card"><span class="ui-badge">Starter pattern</span><h3 style="margin-top:1rem">A reusable content block</h3><p class="ui-muted">Group a heading, content and a clear action together. The card itself is not interactive; its link is.</p><a href="#usage" class="ui-button ui-button--secondary">View usage</a></div></article>
+</div></section>
+<section id="usage" class="section" aria-labelledby="usage-title"><h2 id="usage-title">Quick start</h2><article class="ui-card"><p>Copy the two CSS files into your project. Use the component classes on semantic HTML elements.</p><pre><code>&lt;link rel="stylesheet" href="css/tokens.css"&gt;
+&lt;link rel="stylesheet" href="css/openui.css"&gt;
+
+&lt;button class="ui-button" type="button"&gt;Continue&lt;/button&gt;</code></pre><p class="ui-muted">See README.md for token generation, component behavior, and testing instructions.</p></article></section>
+</main>
+<dialog id="example-dialog" class="ui-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><h2 id="dialog-title">Confirm example</h2><p id="dialog-description">This dialog demonstrates native modal focus handling. No data is changed.</p><form method="dialog" class="ui-actions"><button class="ui-button ui-button--secondary" value="cancel" autofocus>Cancel</button><button class="ui-button" value="confirmed">Confirm</button></form></dialog>
+<footer><div class="shell">OpenUI Design Kit · MIT License · Early-stage starter project</div></footer>
+</body>
+</html>
